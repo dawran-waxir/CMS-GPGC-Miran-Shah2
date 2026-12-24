@@ -1,4 +1,4 @@
-:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--teal:#0d9488;--green:#059669;--indigo:#4f46e5;--red:#e11d48;--amber:#d97706}
+:root{--ink:#1b0403;--muted:#6b4c47;--line:#e8d9d6;--bg:#faf6f5;--teal:#5c0603;--green:#7a130b;--indigo:#3d0502;--red:#8f140a;--amber:#9e3b12}
 *{box-sizing:border-box;margin:0;padding:0}
 html{color-scheme:light}
 body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
