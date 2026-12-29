@@ -38,7 +38,9 @@
         <button class="icon-btn" data-toggle="#alerts" aria-label="Notifications">{{ icon('bell') }}{% if alerts %}<i></i>{% endif %}</button>
         <div class="dropdown" id="alerts">{% for a in alerts %}<p><b>{{ a.title }}</b><small>{{ a.note }}</small></p>{% else %}<p>No new alerts.</p>{% endfor %}</div>
       </div>
-      {% if g.user.role in MANAGERS %}<button class="btn btn-green" data-open="enroll">{{ icon('plus') }} <span>Add Student</span></button>{% endif %}
+      {% if here == 'teachers' and g.user.role in ADMINS %}
+      <button class="btn btn-green" data-open="add-teacher">{{ icon('plus') }} <span>Add Teacher</span></button>
+      {% elif g.user.role in MANAGERS %}<button class="btn btn-green" data-open="enroll">{{ icon('plus') }} <span>Add Student</span></button>{% endif %}
       <div class="user-chip"><i>{{ g.user.full_name|initials }}</i><div><b>{{ g.user.full_name }}</b><small>{{ ROLE_LABELS.get(g.user.role) }}</small></div></div>
     </header>
     <main class="content">
@@ -47,6 +49,24 @@
     </main>
   </div>
 </div>
+
+{% if here == 'teachers' and g.user.role in ADMINS %}
+<dialog id="add-teacher" class="modal">
+  <form method="post" action="{{ url_for('admin.add_user') }}">{{ csrf() }}
+    <input type="hidden" name="role" value="teacher"><input type="hidden" name="next" value="teachers">
+    <div class="modal-head"><i class="tile green">{{ icon('userplus') }}</i><div><h3>Add New Teacher</h3><p>Create a teacher sign-in account</p></div>
+      <button type="button" class="icon-btn plain" data-close aria-label="Close">{{ icon('x') }}</button></div>
+    <div class="grid two">
+      {{ field('Full Name', 'full_name', required=True) }}
+      {{ field('Username', 'username', required=True, extra='autocomplete="off"') }}
+      {{ field('Department', 'department', placeholder='e.g., Computer Science') }}
+      {{ field('Email', 'email', 'email') }}
+      {{ field('Password (min. 12 characters)', 'password', 'password', required=True, extra='minlength="12" autocomplete="new-password"') }}
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-green">Save Teacher</button></div>
+  </form>
+</dialog>
+{% endif %}
 
 {% if g.user.role in MANAGERS %}
 <dialog id="enroll" class="modal">
