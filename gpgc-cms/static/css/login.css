@@ -35,3 +35,8 @@
 .login-card input[type=checkbox]{accent-color:var(--maroon)}
 .login-card .btn-gradient{background:linear-gradient(135deg,#7f1d1d,var(--maroon-dark));color:#fff;box-shadow:0 12px 24px rgba(91,16,16,.24)}
 @media(max-width:850px){.login{grid-template-columns:1fr}.login-hero{padding:1.6rem}.login-side{padding:1rem}.login-card{padding:1.5rem}}
+
+/* College logo */
+.shell .brand i,.login .brand i{background:url(../logo.png) center/contain no-repeat;border:0;border-radius:50%;box-shadow:none;width:3.2rem;height:3.2rem;flex:none}
+.login .brand i{width:4.6rem;height:4.6rem}
+.shell .brand i svg,.login .brand i svg{display:none}
