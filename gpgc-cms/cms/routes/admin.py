@@ -24,20 +24,21 @@ def users():
 @bp.post("/users")
 @page("users", ADMINS)
 def add_user():
+    back = "academics.teachers" if text("next") == "teachers" else "admin.users"
     username, name, role = text("username").lower(), text("full_name"), text("role")
     password = text("password")
     if not username or not name or len(password) < 12 or role not in ROLES:
-        return done("admin.users", "Username, full name, and a password of at least 12 characters are required.", "error")
+        return done(back, "Username, full name, and a password of at least 12 characters are required.", "error")
     if role == "super_admin" and g.user.role != "super_admin":
-        return done("admin.users", "Only a Super Admin can create another Super Admin.", "error")
+        return done(back, "Only a Super Admin can create another Super Admin.", "error")
     db = session()
     if db.scalar(select(User).where(User.username == username)):
-        return done("admin.users", "Username already exists.", "error")
+        return done(back, "Username already exists.", "error")
     db.add(User(username=username, full_name=name, email=text("email"), role=role, department=text("department"),
                 password_hash=ph.hash(password), active=True))
     audit("user_created", f"Created {username} with role {role}")
     db.commit()
-    return done("admin.users", f"Account for {name} created successfully.")
+    return done(back, f"Account for {name} created successfully.")
 
 
 @bp.get("/audit")
