@@ -1,3 +1,26 @@
 {% extends "base.html" %}
-{% from "macros.html" import head, table %}
-{% block content %}{{ head(title, subtitle) }}{{ table(headers, rows) }}{% endblock %}
+{% from "macros.html" import icon, csrf, field, head, table %}
+{% block content %}
+<div class="row between wrap">
+  <div>{{ head(title, subtitle) }}</div>
+  {% if editable %}<button class="btn btn-green" data-open="edit-profile">{{ icon('userplus') }} Edit Profile</button>{% endif %}
+</div>
+{{ table(headers, rows) }}
+
+{% if editable %}
+<dialog id="edit-profile" class="modal">
+  <form method="post" action="{{ url_for('students.complete') }}">{{ csrf() }}
+    <div class="modal-head"><i class="tile green">{{ icon('userplus') }}</i><div><h3>Edit Student Profile</h3><p>Fill in the missing details</p></div>
+      <button type="button" class="icon-btn plain" data-close aria-label="Close">{{ icon('x') }}</button></div>
+    <div class="stack">
+      <label class="field"><span>Student</span><select name="student_id">
+        {% for s in editable %}<option value="{{ s.id }}">{{ s.student_no }} - {{ s.full_name }}</option>{% endfor %}
+      </select></label>
+      {{ field('Program', 'program', placeholder='e.g., BS Computer Science') }}
+      {{ field('Department', 'department', placeholder='e.g., Computer Science') }}
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-green">Save Changes</button></div>
+  </form>
+</dialog>
+{% endif %}
+{% endblock %}
