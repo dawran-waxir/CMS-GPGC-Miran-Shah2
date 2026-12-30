@@ -1,5 +1,5 @@
 // Small dependency-free charts.
-const COLORS = ['#0f766e', '#4f46e5', '#0284c7', '#7c3aed', '#059669'];
+const COLORS = ['#5c0603', '#7a130b', '#8f140a', '#3d0502', '#a31c12'];
 
 document.querySelectorAll('[data-bars]').forEach((box) => {
   const rows = JSON.parse(box.dataset.bars);
@@ -12,7 +12,7 @@ document.querySelectorAll('[data-bars]').forEach((box) => {
     line.querySelector('span').textContent = row.label;   // textContent: names are never read as HTML
     line.querySelector('b').textContent = `${row.value}%`;
     const fill = line.querySelector('i');
-    fill.style.background = row.value < 75 ? '#f43f5e' : COLORS[i % COLORS.length];
+    fill.style.background = row.value < 75 ? '#b45309' : COLORS[i % COLORS.length];
     box.appendChild(line);
     requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = `${row.value}%`; }));
   });
@@ -27,12 +27,12 @@ document.querySelectorAll('[data-line]').forEach((box) => {
   const y = (v) => 8 + (1 - (v - low) / (100 - low)) * (H - B - 8);
   const step = 100 - low > 40 ? 20 : 5;
   let grid = '';
-  for (let v = low; v <= 100; v += step) grid += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#eef2f7"/><text x="0" y="${y(v) + 4}">${v}%</text>`;
+  for (let v = low; v <= 100; v += step) grid += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#f2e8e6"/><text x="0" y="${y(v) + 4}">${v}%</text>`;
   let path = `M${x(0)},${y(rows[0].value)}`;
   for (let i = 1; i < rows.length; i++) {
     const mid = (x(i - 1) + x(i)) / 2;
     path += ` C${mid},${y(rows[i - 1].value)} ${mid},${y(rows[i].value)} ${x(i)},${y(rows[i].value)}`;
   }
-  const dots = rows.map((r, i) => `<circle cx="${x(i)}" cy="${y(r.value)}" r="5" fill="#fff" stroke="#4f46e5" stroke-width="3"><title>${r.label}: ${r.value}%</title></circle><text x="${x(i)}" y="${H - 6}" text-anchor="middle">${r.label}</text>`).join('');
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly attendance"><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f46e5" stop-opacity=".18"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${path} L${x(rows.length - 1)},${H - B} L${x(0)},${H - B} Z" fill="url(#fade)"/><path d="${path}" fill="none" stroke="#4f46e5" stroke-width="3"/>${dots}</svg>`;
+  const dots = rows.map((r, i) => `<circle cx="${x(i)}" cy="${y(r.value)}" r="5" fill="#fff" stroke="#7a130b" stroke-width="3"><title>${r.label}: ${r.value}%</title></circle><text x="${x(i)}" y="${H - 6}" text-anchor="middle">${r.label}</text>`).join('');
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly attendance"><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a130b" stop-opacity=".18"/><stop offset="1" stop-color="#7a130b" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${path} L${x(rows.length - 1)},${H - B} L${x(0)},${H - B} Z" fill="url(#fade)"/><path d="${path}" fill="none" stroke="#7a130b" stroke-width="3"/>${dots}</svg>`;
 });
