@@ -1,0 +1,36 @@
+{% extends "root.html" %}
+{% from "macros.html" import icon, csrf, field %}
+{% block body %}
+<div class="login">
+  <section class="login-hero">
+    <div class="brand"><i>{{ icon('cap') }}</i><div><b>GPGC Miran Shah</b><small>College Management System</small></div></div>
+    <div>
+      <span class="hero-badge">Academic Portal • {{ 'Spring' if today.month < 8 else 'Fall' }} {{ today.year }}</span>
+      <h1>Government Post Graduate College Miran Shah</h1>
+      <p>Attendance, results and student records in one place. Empowering faculty and administration with real-time campus insights.</p>
+      <div class="hero-stats">
+        <div><b>{{ '{:,}'.format(counts.students) }}</b><small>Students</small></div>
+        <div><b>{{ counts.departments }}</b><small>Departments</small></div>
+        <div><b>{{ '—' if counts.present is none else counts.present ~ '%' }}</b><small>Present Today</small></div>
+      </div>
+    </div>
+    <footer><span>North Waziristan • Khyber Pakhtunkhwa</span></footer>
+  </section>
+  <section class="login-side">
+    <div class="login-card">
+      <h2>Create account</h2>
+      <p class="muted">For students of GPGC Miran Shah.</p>
+      {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+      <form method="post" class="stack" style="margin-top:1rem">{{ csrf() }}
+        {{ field('Full Name', 'full_name', value=form.get('full_name', ''), required=True, extra='maxlength="160" autocomplete="name"') }}
+        {{ field('User ID', 'username', value=form.get('username', ''), required=True, placeholder='e.g., hamza.khan', extra='minlength="3" maxlength="30" autocomplete="username"') }}
+        {{ field('Email (optional)', 'email', 'email', value=form.get('email', ''), extra='maxlength="180" autocomplete="email"') }}
+        {{ field('Password (min. 12 characters)', 'password', 'password', required=True, extra='minlength="12" autocomplete="new-password"') }}
+        {{ field('Confirm Password', 'confirm', 'password', required=True, extra='minlength="12" autocomplete="new-password"') }}
+        <button class="btn btn-gradient block">Sign Up {{ icon('arrow') }}</button>
+      </form>
+      <p class="forgot">Already have an account? <a href="{{ url_for('auth.login') }}"><b>Sign in</b></a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}
