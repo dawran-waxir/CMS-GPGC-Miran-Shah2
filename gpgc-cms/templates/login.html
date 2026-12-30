@@ -31,6 +31,7 @@
         <button class="btn btn-gradient block">Sign In to Portal {{ icon('arrow') }}</button>
       </form>
       {% if demo %}<form id="demo-form" method="post" action="{{ url_for('auth.demo') }}">{{ csrf() }}</form>{% endif %}
+      <a class="btn btn-mint block" style="margin-top:.8rem" href="{{ url_for('auth.signup') }}">Sign Up (Students)</a>
       <p class="forgot">Forgot your password? <b>Ask the college office to reset it.</b></p>
     </div>
   </section>
