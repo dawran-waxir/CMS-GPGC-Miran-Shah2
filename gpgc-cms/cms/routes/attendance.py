@@ -25,7 +25,8 @@ def _classes():
     groups = {"All active students": session().scalars(query).all()}
     for s in groups["All active students"]:
         if s.program:
-            label = f"{s.program}, Semester {term[s.id]}" if s.id in term else s.program
+            names = {11: "Intermediate 1st Year", 12: "Intermediate 2nd Year"}
+            label = f"{s.program}, {names.get(term[s.id], f'Semester {term[s.id]}')}" if s.id in term else s.program
             groups.setdefault(label, []).append(s)
     return groups
 
