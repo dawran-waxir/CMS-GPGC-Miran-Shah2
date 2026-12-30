@@ -98,4 +98,22 @@ def low_attendance():
 def incomplete():
     rows = [(s.student_no, s.full_name, s.program or "Missing", s.department or "Missing") for s in overview()["incomplete"]]
     return render_template("list.html", active="students", title="Incomplete Profiles",
+                           editable=overview()["incomplete"] if g.user.role in MANAGERS else [],
                            subtitle="Program or department is missing", headers=["Roll No", "Name", "Program", "Department"], rows=rows)
+
+
+@bp.post("/students/complete")
+@page("students", MANAGERS)
+def complete():
+    db = session()
+    student = db.get(Student, number("student_id")) or abort(404)
+    if student.id not in [s.id for s in visible_students()]:
+        abort(403)
+    program, department = text("program"), text("department")
+    if not program and not department:
+        return done("students.incomplete", "Enter a program or a department.", "error")
+    student.program = program or student.program
+    student.department = department or student.department
+    audit("student_updated", f"Student {student.student_no}")
+    db.commit()
+    return done("students.incomplete", f"Profile of {student.full_name} updated.")
