@@ -8,7 +8,7 @@
 <div class="profile">
   <i>{{ s.full_name|initials }}</i>
   <div class="grow"><h2>{{ s.full_name }} <span class="tag">{{ s.student_no }}</span>{% if record.attendance is not none and record.attendance < 75 %} <span class="tag danger">Low Attendance Warning</span>{% endif %}</h2>
-    <p>{{ [s.program, 'Semester %d' % record.semester if record.semester else s.department]|select|join(', ') }}</p></div>
+    <p>{{ [s.program, {11: 'Intermediate 1st Year', 12: 'Intermediate 2nd Year'}.get(record.semester, 'Semester %s' % record.semester) if record.semester else s.department]|select|join(', ') }}</p></div>
   <button class="btn btn-white" data-print>{{ icon('printer') }} Print Record</button>
 </div>
 <div class="grid three">
@@ -19,7 +19,7 @@
   <div class="card metric"><div><span class="caps">FEES</span>{% if record.fee %}<strong><span class="pill {{ 'green' if record.fee == 'Paid' else 'amber' }} big">{{ record.fee }}</span></strong><small>this semester</small>{% else %}<strong>—</strong><small>visible to admins</small>{% endif %}</div></div>
 </div>
 {% for semester, rows in record.results.items() %}
-<div class="card table-card"><div class="row between card-head"><div><h3>Semester {{ semester }} Results</h3><p class="muted">Official transcript preview • Credit hours & letter grades</p></div><span class="pill indigo">Total: {{ rows|sum(attribute='credits') }} Credit Hours</span></div>
+<div class="card table-card"><div class="row between card-head"><div><h3>{{ {11: 'Intermediate 1st Year', 12: 'Intermediate 2nd Year'}.get(semester, 'Semester %s' % semester) }} Results</h3><p class="muted">Official transcript preview • Credit hours & letter grades</p></div><span class="pill indigo">Total: {{ rows|sum(attribute='credits') }} Credit Hours</span></div>
   <div class="table-wrap"><table><thead><tr><th>Subject</th><th>Credit Hours</th><th>Marks</th><th>Grade</th></tr></thead><tbody>
   {% for r in rows %}<tr><td><b>{{ r.title }}</b>{% if r.status == 'Draft' %} <span class="pill grey">Draft</span>{% endif %}</td><td>{{ r.credits }}</td><td><b>{{ '%g' % r.marks }}</b></td><td><span class="grade g{{ r.grade }}">{{ r.grade }}</span></td></tr>{% endfor %}
   </tbody></table></div></div>
@@ -35,6 +35,6 @@
 {% endif %}
 {% else %}<div class="card"><p class="muted">{{ 'No student matches that search.' if term else 'No student records found.' }}</p></div>{% endif %}
 <div class="no-print"><h3 class="section">All Students</h3>
-{% set rows = [] %}{% for s in students %}{% set _ = rows.append((s.student_no, s.full_name, s.program, s.department, semesters.get(s.id, '—'), s.academic_session, s.status)) %}{% endfor %}
-{{ table(['Roll No', 'Name', 'Program', 'Department', 'Semester', 'Session', 'Status'], rows) }}</div>
+{% set rows = [] %}{% for s in students %}{% set _ = rows.append((s.student_no, s.full_name, s.program, s.department, {11: 'Intermediate 1st Year', 12: 'Intermediate 2nd Year'}.get(semesters[s.id], 'Semester %s' % semesters[s.id]) if s.id in semesters else '—', s.academic_session, s.status)) %}{% endfor %}
+{{ table(['Roll No', 'Name', 'Program', 'Department', 'Class / Semester', 'Session', 'Status'], rows) }}</div>
 {% endblock %}
