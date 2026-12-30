@@ -362,8 +362,8 @@
 /* College logo (stored inside this file, so no image upload is needed) */
 body .shell .brand i,
 body .login .brand i {
-    width: 3.2rem;
-    height: 3.2rem;
+    width: 4.4rem;
+    height: 4.4rem;
     flex: none;
     border: 0;
     border-radius: 50%;
@@ -372,11 +372,17 @@ body .login .brand i {
 }
 
 body .login .brand i {
-    width: 4.6rem;
-    height: 4.6rem;
+    width: 5.8rem;
+    height: 5.8rem;
 }
 
 body .shell .brand i svg,
 body .login .brand i svg {
     display: none;
+}
+
+/* Room for the bigger logo */
+.sidebar .brand {
+    padding: 1rem .9rem;
+    gap: .65rem;
 }
