@@ -21,10 +21,8 @@
       <h2>Welcome back</h2>
       <p class="muted">Sign in to access your college workspace.</p>
       {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
-      <span class="label caps">I AM A</span>
-      <div class="role-tabs">{% for role in ['Teacher', 'Admin', 'Student'] %}<button type="button" class="{{ 'active' if loop.first }}" data-role="{{ role }}">{{ role }}</button>{% endfor %}</div>
       <form method="post">{{ csrf() }}
-        <label class="field"><span>User ID</span><div class="with-icon">{{ icon('user') }}<input name="username" required autocomplete="username" placeholder="Your teacher user ID" id="username"></div></label>
+        <label class="field"><span>User ID</span><div class="with-icon">{{ icon('user') }}<input name="username" required autocomplete="username" placeholder="Your user ID" id="username"></div></label>
         <label class="field"><span>Password</span><div class="with-icon">{{ icon('lock') }}<input type="password" name="password" required autocomplete="current-password" id="password"><button type="button" data-reveal="#password" aria-label="Show password">{{ icon('eye') }}</button></div></label>
         <div class="row between"><label class="check"><input type="checkbox" name="keep" value="1"> Keep me signed in</label>
           {% if demo %}<button class="link" form="demo-form">Demo Mode</button>{% endif %}</div>
